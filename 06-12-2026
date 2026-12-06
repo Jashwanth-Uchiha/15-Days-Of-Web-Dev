@@ -1,0 +1,99 @@
+// completed HTML
+started CSS -- gave contest today
+
+--------------
+h1{
+    color:blue;
+}
+body{
+    background-color:rgb(201, 156, 243);
+}
+button{
+    color:royalblue;
+    background-color: brown;
+}
+------------
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <br />
+    <img src="/HTML PRAC/images.jpeg" alt="image" height="300" />
+    <h1>START</h1>
+    <h4>05/12/2026</h4>
+    <p>Hi this is the start of dev.</p>
+    <a href="https://github.com"> my git hub</a>
+    <hr />
+    <h4>06/12/2026</h4>
+    <a href="2.html">hey website</a>
+    <br />
+    <br />
+    <a href="https://open.spotify.com" target="_blank">
+      <img src="/HTML PRAC/images.jpeg" alt="image" height="200" />
+    </a>
+    <table>
+      <caption>
+        info
+      </caption>
+      <tr>
+        <th>Name......</th>
+        <th>Year</th>
+      </tr>
+      <tr>
+        <td>jashwanth......</td>
+        <td>
+          <pre>    2007</pre>
+        </td>
+      </tr>
+    </table>
+    <hr />
+    <div>
+      <form action="/action.php">
+        <input type="text" placeholder="pallavi" />
+        <br />
+        <br />
+        <input type="password" placeholder="give your name" />
+        <br />
+        <br />
+        <label>
+          <input type="radio" value="class x" name="class" id="20"/>class XI</label
+        >
+        <br />
+        <br />
+        <label>
+          <input type="radio" value="class xi" name="class" />class XII</label
+        >
+        <br />
+
+        <div>
+          select city
+          <select name="city">
+            <option value="hyd">HYD</option>
+            <option value="bhopal">BHOPAL</option>
+            <option value="NLG">NLG</option>
+            <option value="MLG">MLG</option>
+          </select>
+        </div>
+
+        <br />
+        <br />
+        <div>
+          <textarea
+            name="feedback"
+            placeholder="FeedBack"
+            .
+            cols="70"
+            rows="10"
+          ></textarea>
+        </div>
+        <input type="submit" value="submit" />
+      </form>
+    </div>
+  </body>
+</html>
+
