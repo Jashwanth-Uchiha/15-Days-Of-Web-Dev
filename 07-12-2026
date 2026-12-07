@@ -1,0 +1,47 @@
+--------------
+
+#navbar {
+    height: 60px;
+    background-color: #0f1111;
+    border: 2px solid white;
+}
+
+#logo {
+    color: #f08804;
+    font-size: 25px;
+}
+
+a {
+    margin-right: 200px;
+    text-decoration: none;
+}
+
+input {
+    color: black;
+}
+
+button {
+    background-color: #f08804;
+}
+---------
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Navbar</title>
+    <link rel="stylesheet" href="prac.css">
+</head>
+<body>
+    <div id="navbar">
+        <a id="logo" href="#">amazon.in</a>
+        <a href="#">Account</a>
+        <a href="#">My Cart</a>
+        <a href="#">Contact Us</a>
+        <input type="text" placeholder="search Amazon.in">
+        <button>Search</button>
+    </div>
+</body>
+</html>
+
+/* continuing css */
