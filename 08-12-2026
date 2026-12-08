@@ -1,0 +1,58 @@
+#b1{
+   
+   height:100px;
+   width:100px;
+    border-radius: 50%;
+    background-color: red;
+    display:inline-block
+}
+#b2{
+    height:100px;
+   width:100px;
+    border-radius: 50%;
+    background-color: yellow;
+    display:inline-block
+}
+#b3{
+    height:100px;
+   width:100px;
+   border-radius: 50%;
+    background-color: green;
+    display:inline-block
+}
+.box{
+    background-color: chocolate;
+    border-width: 2px;
+    border-color: black;
+    border-style: solid;
+    display:inline-block
+}
+--------------
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="traffic.css">
+</head>
+<body>
+    <div class="box">
+  <div id="b1">
+     
+  </div>
+
+<div id="b2">
+    
+  </div>
+
+
+<div id="b3">
+    
+  </div>
+
+    </div>
+</body>
+</html>
+------------
+/* contnuing CSS Mostly WILL BE DONE TOMMOROW */
