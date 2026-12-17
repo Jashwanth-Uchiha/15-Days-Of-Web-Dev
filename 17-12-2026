@@ -1,0 +1,280 @@
+@ -0,0 +1,51 @@
+class Solution {
+  private:
+    Node* min_val(Node* root) {
+        if (root->left == nullptr) {
+            return root;
+        }
+        return min_val(root->left);
+    }
+
+    void solve(Node*& root, int x) {
+        if (root == nullptr) {
+            return;
+        }
+
+        if (x < root->data) {
+            solve(root->left, x);
+        } else if (x > root->data) {
+            solve(root->right, x);
+        } else {
+            
+            if (root->left == nullptr && root->right == nullptr) {
+                delete root;
+                root = nullptr;
+            }
+            
+            else if (root->left == nullptr) {
+                Node* child = root->right;
+                delete root;
+                root = child;
+            }
+          
+            else if (root->right == nullptr) {
+                Node* child = root->left;
+                delete root;
+                root = child;
+            }
+            
+            else {
+                Node* temp = min_val(root->right);
+                root->data = temp->data;
+                solve(root->right, temp->data);
+            }
+        }
+    }
+
+  public:
+    Node* delNode(Node* root, int x) {
+        solve(root, x);
+        return root;
+    }
+};
+
+@ -0,0 +1,63 @@
+/* Structure of a Binary Search Tree node
+class Node {
+public:
+    int data;
+    Node* left;
+    Node* right;
+
+    Node(int val) {
+        data = val;
+        left = right = nullptr;
+    }
+}; */
+
+class Solution {
+  public:
+    int min_val(Node* root) {
+        while (root->left != NULL) {
+            root = root->left;
+        }
+        return root->data;
+    }
+
+    int max_val(Node* root) {
+        while (root->right != NULL) {
+            root = root->right;
+        }
+        return root->data;
+    }
+
+    bool solve(Node* root) {
+        if (root == NULL) {
+            return true;
+        }
+
+        if (root->left == NULL && root->right == NULL) {
+            return true;
+        }
+        else if (root->left == NULL) {
+            if (root->data >= min_val(root->right)) {
+                return false;
+            }
+        }
+        else if (root->right == NULL) {
+            if (root->data <= max_val(root->left)) {
+                return false;
+            }
+        }
+        else {
+            if (max_val(root->left) >= root->data || root->data >= min_val(root->right)) {
+                return false;
+            }
+        }
+
+        bool leftans = solve(root->left);
+        bool rightans = solve(root->right);
+
+        return leftans && rightans;
+    }
+
+    bool isBST(Node* root) {
+        return solve(root);
+    }
+};
+@ -12,52 +12,30 @@ public:
+}; */
+
+class Solution {
+  public:
+    int min_val(Node* root) {
+        while (root->left != NULL) {
+            root = root->left;
+        }
+        return root->data;
+    }
+
+    int max_val(Node* root) {
+        while (root->right != NULL) {
+            root = root->right;
+        }
+        return root->data;
+    }
+
+    bool solve(Node* root) {
+        if (root == NULL) {
+    private:
+    bool solve(Node* root,int &mini,int &maxi){
+        if(root==NULL){
+            return true;
+        
+        }
+
+        if (root->left == NULL && root->right == NULL) {
+            return true;
+        }
+        else if (root->left == NULL) {
+            if (root->data >= min_val(root->right)) {
+                return false;
+            }
+        }
+        else if (root->right == NULL) {
+            if (root->data <= max_val(root->left)) {
+                return false;
+            }
+        if(root->data<maxi &&root->data>mini){
+            
+            bool leftans=solve(root->left,mini,root->data);
+            bool rightans=solve(root->right,root->data,maxi);
+            return leftans && rightans;
+        }
+        else {
+            if (max_val(root->left) >= root->data || root->data >= min_val(root->right)) {
+                return false;
+            }
+        else{
+            return false;
+        }
+
+        bool leftans = solve(root->left);
+        bool rightans = solve(root->right);
+
+        return leftans && rightans;
+    
+    }
+
+    
+  public:
+    bool isBST(Node* root) {
+        return solve(root);
+        // code here
+        int mini=INT_MIN;
+        int maxi=INT_MAX;
+        return solve(root,mini,maxi);
+    }
+};
+};
+@ -0,0 +1,68 @@
+/*
+Definition for Node
+class Node {
+  public:
+    int data;
+    Node* left;
+    Node* right;
+
+    Node(int val) {
+        data = val;
+        left = right = nullptr;
+    }
+};
+*/
+
+class Solution {
+    
+    private:
+    void solve(Node*root,int& k ,int & ans){
+        if(root==NULL){
+            return ;
+        }
+        if(k<=0){
+            return;
+        }
+        
+        //left----
+        
+        solve(root->left,k,ans);
+         if(k<=0){
+            return;
+        }
+        
+        // node
+        
+             k--;
+               if (k == 0) {
+                   ans = root->data;
+                   return;
+               }
+        
+        // right----
+        solve(root->right,k,ans);
+        
+        
+        
+        
+    }
+    
+    
+    
+    
+    
+  public:
+    int kthSmallest(Node *root, int k) {
+        if(root==NULL){
+            return -1;
+        }
+        
+        int ans=INT_MIN;
+        
+        solve(root,k,ans);
+        if(k!=0){
+            return -1;
+        }
+        return ans;
+    }
+};
+
+
+const min = 10;
+const max = 20;
+//console. log (Math. floor(Math. random() * (max - min + 1)) + min)
+let myDate = new Date()
+// console.log();
+// console. log(myDate.toString());
+// console.log();
+// console. log(myDate.toDateString());
+// console.log();
+// console. log(myDate.toLocaleString());
+// console.log();
+
+
+ //let myCreatedDate = new Date(2023, 0, 23)
+ //let myCreatedDate = new Date(2023, 0, 23, 5, 3)
+
+//let myCreatedDate = new Date("2023-01-14")
+
+let myCreatedDate = new Date("01-14-2023")
+ console.log(myCreatedDate.toLocaleString());
