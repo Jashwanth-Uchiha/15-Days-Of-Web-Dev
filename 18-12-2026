@@ -1,0 +1,117 @@
+// // let arr=[1,2,3,4,5,6];
+// // // console.log(arr);
+// // // console.log(typeof arr);
+// // // let newarr=arr.join();
+// // // console.log(newarr);
+// // // console.log(typeof newarr);
+
+
+// // const newarr2=arr.slice(1,4);
+
+// // console.log(newarr2);
+
+// // console.log("A->",arr);
+// // const newarr3=arr.splice(1,4);
+
+// // console.log(newarr3);
+
+// // console.log("B->",arr);
+
+
+// // console.log (Array.isArray ("Hitesh"));
+// // console.log(Array.from("Hitesh"));
+// // 
+// let mys=Symbol(15);
+
+// // console.log(mys==mys2)
+// let obj={
+//     name:"jashu",
+//     "hi":"hello",
+//     [you]:"me",
+//     age:18,
+//     village:"pandago"
+// }
+// console.log(obj.village);
+// console.log(obj['hi']);
+// console.log(obj[you]);
+// console.log(typeof obj[you]);
+
+
+// const lockerKey = Symbol("blueTag"); // 1. Symbol() runs ONCE — key is saved in lockerKey
+
+// let cabinet = {
+//     lockerKey:"hi",
+//     [lockerKey]: "laptop"            // 2. Uses that saved key (does NOT create a new one)
+// };
+
+// console.log(cabinet[lockerKey]);     // 3. Reuses that exact same key -> "laptop"
+// console.log(cabinet[lockerKey]);     // 4. Still the exact same key    -> "laptop"
+// console.log(cabinet["lockerKey"]);
+
+
+
+// const bro="hi";
+// let obj={
+
+// hi:"hello"
+
+// }
+// console.log(obj[bro]);
+// const obj1 = {1:"a", 2:'b'};
+
+// //const obj2 = {3:'a', 4:"b"};
+
+// const obj4 = {5:"a", 6: "b",obj2 : {3:'a', 4:"b"}};
+
+// //const obj3 = Object.assign ({}, obj1, obj2, obj4);
+
+// //console.log(obj3);
+
+// let obj5={...obj4};
+// console.log(obj5);
+
+let arr=[1,2,3,4,11,[2,4,5,6]];
+let arr2=[10,15,16,7,8,9,[12,54,47]];
+let array={...arr,...arr2};
+let arr3=arr.flat(Infinity);
+//let arr4=arr3.sort((d,e)=>e-d);
+console.log(array);
+console.log(arr3);
+//console.log(arr4);
+
+
+@ -0,0 +1,34 @@
+class Solution {
+    private:
+
+    void solve(string s,stack<int>&st){
+
+       for(int i=0;i<s.length();i++){
+           
+           if(s[i]=='#' && !st.empty()){
+            st.pop();
+           }
+
+          else{
+            if(s[i]!='#'){
+            st.push(s[i]);
+            }
+          }
+
+
+       }
+
+    }
+
+
+
+public:
+    bool backspaceCompare(string s, string t) {
+        stack<int> out1;
+        stack<int>out2;
+      solve(s,out1);
+      solve(t,out2);
+       return (out1==out2);
+
+    }
+};
