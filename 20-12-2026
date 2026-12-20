@@ -1,0 +1,25 @@
+// let map=new Map();
+// for(let i=0;i<10;i++){
+
+//      map.set(i,5*i);
+
+// }
+// for(let key of map){
+//      console.log(key);
+//      console.log(typeof key);
+// }
+let sam ={
+
+  1:"hi",
+  2:"hey",
+  3:"hoi"
+
+
+}
+let [key,val]=Object.entries(sam)[0];
+let p=Object.entries(sam)[0];
+console.log(key,":-",val);
+console.log(typeof key);
+console.log(typeof p);
+console.log(Array.isArray(p))
+//done with loops,control flow js
