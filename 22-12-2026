@@ -1,0 +1,122 @@
+/*<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        
+        body{
+            background-color: black;
+            color:aliceblue;
+        }
+        #b1{
+            color:aquamarine;
+            background-color:burlywood;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="b1">
+
+          <h1>Welcome</h1>
+
+    </div>
+    <div id="2nd-div">
+                    
+        <ul>
+          <li>
+            jashu-month
+          </li>
+          <li>
+            jashu-week
+          </li>
+          <li>
+            jashu-day
+          </li>
+    
+
+        </ul>
+
+    </div>
+
+
+
+</body>
+</html>*/
+
+#include <bits/stdc++.h>
+using namespace std;
+int main()
+{
+    int t;
+    cin >> t;
+    while (t--)
+    {
+
+        string s;
+        cin>>s;
+        int n=s.length();
+        if(s[n-1]=='L'){
+            cout<<-1<<endl;
+            continue;
+        }
+        long long ans=1;
+        for(int i=n-1;i>=0;i--){
+       
+          if(s[i]=='S'){
+            ans=(ans*2)+1;
+          }
+          else{
+            ans++;
+          }
+
+        }
+        cout<<ans<<endl;
+
+
+    }
+}
+
+#include <bits/stdc++.h>
+using namespace std;
+int main(){
+ int t;
+ cin>>t;
+ while(t--){
+  
+    long long n;
+    long long s;
+    cin>>n>>s;
+
+    long long x= (s-(n*(n-1))/2)/n;
+      
+    vector<long long>v(n);
+    for(int i=0;i<n;i++){
+        v[i]=x+i;
+    }
+
+    long long sum=n*x+(n*(n-1))/2;
+    long long rem=s-sum;
+    if(rem<0 || x<=0){
+        cout<< -1<<endl;
+       
+    }
+   else{
+    for(int i=n-1;i>=0 && rem>0;i--){
+        v[i]++;
+        rem--;
+    }
+    for(int i=0;i<n;i++){
+        cout<<v[i]<<" ";
+    }
+   cout<< endl;
+
+ }
+
+ }
+
+
+
+}
