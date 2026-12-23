@@ -1,0 +1,178 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+	int x;
+	int y;
+	cin>>x>>y;
+	int pay=min((x-y)*0.9,(0.9*x-y  ) );
+	cout<<  pay;
+
+}
+---
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+	// your code goes here
+
+int t;
+cin>>t;
+while(t--){
+     int n;
+     cin>>n;
+     string s;
+     cin>>s;
+     int ans=0;
+    for(int i=0;i<n;i++){
+        if( s[i]=='1' ){
+            
+            if(i>0 && s[i-1]=='1'){
+                ans=ans+2;
+            }
+            else{
+                ans++;
+            }
+            
+            
+        }
+        
+    }
+    
+    cout<<ans<<endl;
+}
+
+
+
+}
+-----
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+	int t;
+	cin>>t;
+	while(t--){
+	    
+	    int a,b,d;
+	    
+	    cin>>a>>b>>d;
+	    if(b<a){
+	        swap(a,b);
+	    }
+	    
+	    
+	    int ans;
+	    
+	    if((a!=b && b-a==d)|| (a==b && d==0)){
+	     ans=max(b-a+1,0);}
+	     
+	    else{
+	        ans=0;
+	    }
+	    
+	    
+	    if((a+b+d)%2==0 && ((a+b+d)/2)>b){
+	        ans++;
+	    }
+	    
+	    if((a+b-d)%2==0 && ((a+b-d)/2)<a) {
+	        ans++;
+	    }
+	    
+	    cout<<ans<<endl;
+	    
+	}
+
+}
+----#include <bits/stdc++.h>
+using namespace std;
+bool find(vector<char>v,char pan){
+    
+    
+    for(int i=0;i<v.size();i++){
+        if(v[i]==pan){
+            return true;
+        }
+    }
+   return false;
+    
+    
+}
+
+int main() {
+	// your code goes here
+	int t;
+	cin>>t;
+	while(t--){
+	    int n;
+	    cin>>n;
+	    string s;
+	    cin>>s;
+	    
+	    vector<char>v;
+	    int count=1;
+	    
+	    for(int i=1;i<n;i++){
+	        
+	        if(s[i]==s[i-1]){
+	            count++;
+	            
+	        }
+	        else{
+	            if(count%2!=0){
+	                v.push_back(s[i-1]);
+	            }
+	            count=1;
+	        }
+	        
+	    }
+	    if(count%2!=0){
+	        v.push_back(s[n-1]);
+	    }
+	    string ans="";
+	    for(int i=0;i<26;i++){
+	        char pan='a'+i;
+	        if(!find(v,pan)){
+	            ans=ans+pan;
+	        }
+	    }
+	    cout<<ans<<endl;
+	    
+	    
+	}
+
+}
+//4 questions solved in today's context
+// learnt creating and appending elements in js in DOM
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+      <style>
+      body{
+        background-color:blanchedalmond;
+    }
+    </style>
+</head>
+<body>
+    <script>
+
+      let div=document.createElement('div');
+      div.className='jashu';
+      div.id='d1';
+      div.style.backgroundColor='pink';
+      div.style.padding='15px'
+        //div.innerText='hi jashu';
+        // or 
+    let txtnode=document.createTextNode("Hi Jashu");
+    div.append(txtnode);
+    div.style.color='black';
+
+     document.body.appendChild(div)
+    </script>
+
+</body>
+</html>
